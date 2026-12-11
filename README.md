@@ -16,9 +16,6 @@ La página solo pide a su propia web los iconos de los bloques y la letra.
 3. Descarga todo en un `.zip` o cada imagen con sus botones. Al pulsar una vista previa se abre
    a tamaño real.
 
-> El uso del código de EchidnaML en esta página está pendiente de confirmar con su autor
-> ([#1](../../issues/1)).
-
 ## Qué imágenes genera
 
 - **Una imagen por hilo de programa:** cada bloque superior con los que cuelgan de él.
@@ -142,7 +139,7 @@ Necesita `chrome-headless-shell`:
   Foundation.
 - **scratch-vm**, **scratch-gui** y **scratch-l10n**, en las versiones de Echidna:
   [BSD-3-Clause](public/licencias/scratch-vm.txt), de Massachusetts Institute of Technology. Los
-  cambios de Echidna, a falta de confirmar con su autor ([#1](../../issues/1)).
+  cambios de Echidna se usan con el visto bueno de su autor ([#1](../../issues/1)).
 - **Liberation Sans**: [SIL Open Font License 1.1](public/licencias/liberation-sans.txt).
 - **Otras bibliotecas de npm** que se incluyen en la página (jszip, opentype.js,
   format-message…): sus licencias se reúnen al compilar en `licencias/terceros.txt` de la web.
