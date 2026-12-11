@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba: bloques de EchidnaML 1.6.2</title>
+  <style>
+    @font-face { font-family: 'Liberation Sans'; src: url(../public/fuentes/LiberationSans-Regular.ttf); }
+    html, body { margin: 0; height: 100%; font-family: sans-serif; }
+    header { padding: 8px; display: flex; gap: 8px; align-items: center; }
+    #bloques { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; }
+    /* La letra de los bloques, como en Rgraficos con --fuente "Liberation Sans". */
+    .blocklyText, .blocklyHtmlInput { font-family: 'Liberation Sans' !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <input type="file" id="archivo" accept=".sb3">
+    <select id="objetos"></select>
+    <span id="estado"></span>
+  </header>
+  <div id="bloques"></div>
+  <script type="module" src="./prueba.js"></script>
+</body>
+</html>
