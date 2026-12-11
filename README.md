@@ -8,7 +8,7 @@ EchidnaML 1.6.2.
 Todo ocurre en el navegador: no hay servidor y el `.sb3` no sale del ordenador de quien lo usa.
 La página solo pide a su propia web los iconos de los bloques y la letra.
 
-**Úsala en https://echidnaeducacion.github.io/sb3-a-imagenes/**
+**Úsala en https://echidna.es/sb3-a-imagenes/**
 
 1. Arrastra el `.sb3` a la página o pulsa «Elegir archivo».
 2. Elige el formato (SVG, PNG o los dos), el tamaño del PNG (1x, 2x o 4x) y si quieres también
