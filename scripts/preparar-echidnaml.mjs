@@ -131,7 +131,8 @@ const sustituciones = {
 };
 
 async function juntar() {
-  await esbuild.build({
+  const { metafile } = await esbuild.build({
+    metafile: true,
     entryPoints: [path.join(RAIZ, 'src', 'echidnaml', 'entrada.js')],
     outfile: SALIDA,
     bundle: true,
@@ -153,6 +154,39 @@ async function juntar() {
     logLevel: 'warning',
   });
   console.log(`Generado ${path.relative(RAIZ, SALIDA)} (${(fs.statSync(SALIDA).size / 1e6).toFixed(1)} MB)`);
+  return metafile;
+}
+
+/**
+ * Avisos de licencia de los paquetes de npm que acaban en la web: los que esbuild ha metido en
+ * vendor/bloques-echidnaml.js y los que usa la interfaz. scratch-blocks y las piezas de
+ * EchidnaML tienen su archivo aparte en public/licencias/.
+ */
+function avisosDeLicencia(metafile) {
+  // Carpeta de cada paquete (los anidados, como el jszip de scratch-parser, en la suya).
+  const carpetas = new Set(['node_modules/jszip', 'node_modules/opentype.js']);
+  for (const entrada of Object.keys(metafile.inputs)) {
+    const m = entrada.match(/^(?:.*\/)?node_modules\/(?:@[^/]+\/)?[^/]+/);
+    if (m && !m[0].endsWith('node_modules/scratch-blocks')) carpetas.add(m[0]);
+  }
+  const partes = [];
+  const vistos = new Set();
+  for (const carpeta of [...carpetas].sort()) {
+    const dir = path.resolve(RAIZ, carpeta);
+    if (!fs.existsSync(path.join(dir, 'package.json'))) continue;
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    const nombre = pkg.name;
+    if (vistos.has(`${nombre}@${pkg.version}`)) continue;
+    vistos.add(`${nombre}@${pkg.version}`);
+    const licencia = typeof pkg.license === 'string' ? pkg.license : pkg.license?.type ?? pkg.licenses?.map((l) => l.type).join(' OR ');
+    const archivo = fs.readdirSync(dir).find((f) => /^(licen[cs]e|copying)(\.|$)/i.test(f));
+    const texto = archivo ? fs.readFileSync(path.join(dir, archivo), 'utf8').trim() : '(el paquete no incluye el texto de la licencia)';
+    partes.push(`${'='.repeat(72)}\n${nombre} ${pkg.version} (${licencia ?? 'sin indicar'})\n${'='.repeat(72)}\n\n${texto}\n`);
+  }
+  const destino = path.join(RAIZ, 'public', 'licencias', 'terceros.txt');
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  fs.writeFileSync(destino, 'Bibliotecas de npm incluidas en sb3-a-imagenes, con su licencia.\n\n' + partes.join('\n'));
+  console.log(`Avisos de licencia de ${partes.length} paquetes en ${path.relative(RAIZ, destino)}`);
 }
 
 const sello = path.join(FUENTES, '.extraido');
@@ -160,7 +194,7 @@ if (opciones.forzar || !fs.existsSync(sello)) {
   extraer(await leerMapa());
   fs.writeFileSync(sello, SHA256_MAPA);
 }
-await juntar();
+avisosDeLicencia(await juntar());
 // Iconos de los bloques (bandera, flechas de girar…), como static/blocks-media/default de EchidnaML.
 fs.rmSync(MEDIA, { recursive: true, force: true });
 fs.cpSync(path.join(RAIZ, 'node_modules', 'scratch-blocks', 'media'), MEDIA, { recursive: true });

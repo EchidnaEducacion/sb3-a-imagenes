@@ -8,9 +8,16 @@ EchidnaML 1.6.2.
 Todo ocurre en el navegador: no hay servidor y el `.sb3` no sale del ordenador de quien lo usa.
 La página solo pide a su propia web los iconos de los bloques y la letra.
 
-> **Estado:** en desarrollo. Ya funciona la exportación en el navegador; faltan la interfaz para
-> subir y descargar y la publicación en GitHub Pages. Antes de publicar, el uso del código de
-> EchidnaML está pendiente de confirmar con su autor ([#1](../../issues/1)).
+**Úsala en https://echidnaeducacion.github.io/sb3-a-imagenes/**
+
+1. Arrastra el `.sb3` a la página o pulsa «Elegir archivo».
+2. Elige el formato (SVG, PNG o los dos), el tamaño del PNG (1x, 2x o 4x) y si quieres también
+   la imagen con todos los programas de cada objeto.
+3. Descarga todo en un `.zip` o cada imagen con sus botones. Al pulsar una vista previa se abre
+   a tamaño real.
+
+> El uso del código de EchidnaML en esta página está pendiente de confirmar con su autor
+> ([#1](../../issues/1)).
 
 ## Qué imágenes genera
 
@@ -106,6 +113,13 @@ npm run dev        # prepara vendor/ la primera vez y abre el servidor de desarr
 npm run build      # versión para publicar, en dist/
 ```
 
+`npm run build` descarga la primera vez el mapa de fuentes de EchidnaML (29 MB). La Action
+`.github/workflows/pages.yml` compila y publica la página en GitHub Pages en cada push a `main`.
+
+`scripts/probar-interfaz.mjs archivo.sb3 carpeta` prueba la página compilada en Chrome sin
+pantalla: sube el `.sb3`, descarga el `.zip` y un PNG, y comprueba que la página no pide nada
+fuera de su web.
+
 En desarrollo hay dos páginas de prueba:
 
 - `prueba/index.html`: el área de bloques visible, para elegir un `.sb3` y un objeto.
@@ -123,7 +137,14 @@ Necesita `chrome-headless-shell`:
 
 ## Licencias
 
-- **scratch-blocks** y **scratch-vm**: BSD-3-Clause, de Scratch Foundation.
-- **Liberation Sans**: SIL Open Font License 1.1.
-- **El código propio de este repositorio** y **las partes de EchidnaML**: pendiente de decidir
-  ([#1](../../issues/1)).
+- **Código de este repositorio**: [BSD-3-Clause](LICENSE).
+- **scratch-blocks**: [Apache-2.0](public/licencias/scratch-blocks.txt), de Google y Scratch
+  Foundation.
+- **scratch-vm**, **scratch-gui** y **scratch-l10n**, en las versiones de Echidna:
+  [BSD-3-Clause](public/licencias/scratch-vm.txt), de Massachusetts Institute of Technology. Los
+  cambios de Echidna, a falta de confirmar con su autor ([#1](../../issues/1)).
+- **Liberation Sans**: [SIL Open Font License 1.1](public/licencias/liberation-sans.txt).
+- **Otras bibliotecas de npm** que se incluyen en la página (jszip, opentype.js,
+  format-message…): sus licencias se reúnen al compilar en `licencias/terceros.txt` de la web.
+
+La web publicada lleva todos estos textos en `licencias/`.

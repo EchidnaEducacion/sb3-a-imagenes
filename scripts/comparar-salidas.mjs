@@ -3,12 +3,13 @@
  * Compara la exportación en el navegador con una salida de referencia.
  *
  * Uso:
- *   node scripts/comparar-salidas.mjs <carpeta> [--salida carpeta] [--solo texto]
+ *   node scripts/comparar-salidas.mjs <carpeta> [--salida carpeta] [--solo texto] [--navegador firefox]
  *
  * En <carpeta>, cada .sb3 está en una subcarpeta fuentes/ y las imágenes de referencia que le
  * corresponden, en la carpeta de encima (…/fuentes/programa.sb3 → …/programa.svg); no hay más
  * SVG que esos. Con --solo, compara solo los .sb3 cuya ruta contiene el texto y no busca las
- * imágenes que falten.
+ * imágenes que falten. Con --navegador firefox, exporta con Firefox (FIREFOX_PATH o el de snap)
+ * en vez de con chrome-headless-shell.
  * Exporta cada .sb3 con prueba/exportar.html en Chrome sin pantalla y compara los nombres de
  * archivo y los SVG. Los números que difieren menos de --tolerancia (0.02) cuentan como iguales.
  */
@@ -25,7 +26,10 @@ import { createServer } from 'vite';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { values: opciones, positionals } = parseArgs({
   allowPositionals: true,
-  options: { salida: { type: 'string' }, tolerancia: { type: 'string', default: '0.02' }, solo: { type: 'string' } },
+  options: {
+    salida: { type: 'string' }, tolerancia: { type: 'string', default: '0.02' }, solo: { type: 'string' },
+    navegador: { type: 'string', default: 'chrome' },
+  },
 });
 const [referencia] = positionals;
 if (!referencia) throw new Error('Falta la carpeta con la salida de referencia');
@@ -76,7 +80,15 @@ function comparar(a, b) {
 const servidor = await createServer({ root: RAIZ, logLevel: 'error', server: { port: 0, fs: { allow: [RAIZ, path.resolve(referencia)] } } });
 await servidor.listen();
 const base = servidor.resolvedUrls.local[0];
-const navegador = await puppeteer.launch({ executablePath: await rutaDeChrome(), headless: 'shell' });
+const navegador = opciones.navegador === 'firefox'
+  ? await puppeteer.launch({
+    browser: 'firefox',
+    headless: true,
+    executablePath: process.env.FIREFOX_PATH ?? ['/snap/firefox/current/usr/lib/firefox/firefox', '/usr/lib/firefox/firefox']
+      .find((f) => fs.existsSync(f)) ?? 'firefox',
+  })
+  : await puppeteer.launch({ executablePath: await rutaDeChrome(), headless: 'shell' });
+console.log(`Navegador: ${await navegador.version()}`);
 let fallos = 0;
 const generadas = new Set();
 try {
