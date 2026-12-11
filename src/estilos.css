@@ -1,0 +1,169 @@
+:root {
+  --texto: #1f2328;
+  --suave: #59636e;
+  --fondo: #f6f7f9;
+  --tarjeta: #ffffff;
+  --borde: #d0d7de;
+  --acento: #b3470a;
+  --acento-oscuro: #8f3808;
+  --error: #b42318;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: min(1100px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 2rem 0;
+  flex: 1;
+}
+
+h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+p { margin: 0 0 .5rem; }
+code { font-size: .95em; }
+
+.privacidad { color: var(--suave); }
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- carga */
+
+.carga {
+  margin: 1.5rem 0;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--borde);
+  border-radius: 12px;
+  background: var(--tarjeta);
+  text-align: center;
+  transition: border-color .15s, background .15s;
+}
+.carga.encima { border-color: var(--acento); background: #fff4ec; }
+.carga.ocupada { opacity: .6; pointer-events: none; }
+.carga .o { color: var(--suave); }
+
+.boton {
+  display: inline-block;
+  padding: .45rem .9rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+}
+.boton:hover { border-color: var(--acento); }
+.boton:disabled { opacity: .6; cursor: progress; }
+.boton.principal { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 600; }
+.boton.principal:hover { background: var(--acento-oscuro); }
+.boton:focus-visible, label.boton:focus-within { outline: 3px solid #f2a46b; outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- opciones */
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .75rem 2rem;
+}
+.opciones h2 { flex-basis: 100%; margin: 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+fieldset:disabled { opacity: .5; }
+legend { font-weight: 600; padding: 0; margin-bottom: .25rem; }
+fieldset label { margin-right: 1rem; white-space: nowrap; }
+fieldset label:has(input[type=checkbox]) { white-space: normal; }
+
+.estado { margin: 1.5rem 0; color: var(--suave); min-height: 1.5em; }
+.estado.error { color: var(--error); font-weight: 600; }
+
+/* ---------------------------------------------------------------- resultado */
+
+.cabecera-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.cabecera-resultado h2 { margin: 0; }
+
+.imagenes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.imagen {
+  display: flex;
+  flex-direction: column;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Cuadros para que se vea que el fondo es transparente. */
+.marco {
+  flex: none;
+  height: 220px;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .75rem;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #eef0f3 25%, transparent 25%, transparent 75%, #eef0f3 75%),
+    linear-gradient(45deg, #eef0f3 25%, transparent 25%, transparent 75%, #eef0f3 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+.marco img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+.pie { flex: 1; display: flex; flex-direction: column; padding: .75rem; border-top: 1px solid var(--borde); }
+.pie .botones { margin-top: auto; }
+.nombre { font-weight: 600; overflow-wrap: anywhere; margin: 0; }
+.detalle { color: var(--suave); font-size: .875rem; }
+.botones { display: flex; gap: .5rem; }
+
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: var(--suave);
+  font-size: .875rem;
+}
+footer a { color: var(--acento); }
+
+/* Área de bloques: tiene que tener tamaño para medir, pero no se ve. */
+.bloques {
+  position: fixed;
+  left: -20000px;
+  top: 0;
+  width: 1400px;
+  height: 900px;
+  visibility: visible;
+}

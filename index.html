@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programas de EchidnaML a imágenes</title>
+  <meta name="description" content="Convierte los programas de un proyecto de EchidnaML (.sb3) en imágenes SVG y PNG, sin que el archivo salga de tu ordenador.">
+  <link rel="stylesheet" href="./src/estilos.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Programas de EchidnaML a imágenes</h1>
+      <p>Sube un proyecto de EchidnaML (<code>.sb3</code>) y descarga cada programa como imagen, con los mismos bloques que en EchidnaML 1.6.2.</p>
+      <p class="privacidad">El archivo no sale de tu ordenador: todo se hace en este navegador.</p>
+    </header>
+
+    <section id="carga" class="carga" aria-labelledby="titulo-carga">
+      <h2 id="titulo-carga" class="oculto">Proyecto</h2>
+      <p>Arrastra aquí un archivo <code>.sb3</code></p>
+      <p class="o">o</p>
+      <label class="boton principal">
+        Elegir archivo
+        <input id="archivo" type="file" accept=".sb3,application/x.scratch.sb3" class="oculto">
+      </label>
+    </section>
+
+    <section class="opciones" aria-labelledby="titulo-opciones">
+      <h2 id="titulo-opciones">Opciones</h2>
+      <fieldset>
+        <legend>Formato</legend>
+        <label><input type="radio" name="formato" value="svg"> SVG</label>
+        <label><input type="radio" name="formato" value="png"> PNG</label>
+        <label><input type="radio" name="formato" value="ambos" checked> SVG y PNG</label>
+      </fieldset>
+      <fieldset id="escalas">
+        <legend>Tamaño del PNG</legend>
+        <label><input type="radio" name="escala" value="1"> 1x</label>
+        <label><input type="radio" name="escala" value="2" checked> 2x</label>
+        <label><input type="radio" name="escala" value="4"> 4x</label>
+      </fieldset>
+      <fieldset>
+        <legend>Imagen conjunta</legend>
+        <label><input type="checkbox" id="conjunto" checked> Si un objeto tiene varios programas, también una imagen con todos juntos</label>
+      </fieldset>
+    </section>
+
+    <p id="estado" class="estado" role="status" aria-live="polite">Preparando los bloques de EchidnaML…</p>
+
+    <section id="resultado" class="resultado" hidden aria-labelledby="titulo-resultado">
+      <div class="cabecera-resultado">
+        <h2 id="titulo-resultado"></h2>
+        <button id="descargar-todo" class="boton principal" type="button">Descargar todo (.zip)</button>
+      </div>
+      <ul id="imagenes" class="imagenes"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Bloques y colores de EchidnaML 1.6.2. Letra Liberation Sans.
+      <a href="https://github.com/EchidnaEducacion/sb3-a-imagenes">Código y licencias</a>
+    </p>
+  </footer>
+
+  <!-- Área de bloques donde se dibujan los programas: tiene que tener tamaño, pero no se ve. -->
+  <div id="bloques" class="bloques" aria-hidden="true"></div>
+
+  <script type="module" src="./src/principal.js"></script>
+</body>
+</html>
