@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prueba: exportación</title>
+  <style>
+    /* El área de bloques tiene que tener tamaño para medir, pero no se ve. */
+    #bloques { position: fixed; left: -20000px; top: 0; width: 1400px; height: 900px; }
+    img { display: block; margin: 8px; border: 1px dashed #ccc; }
+  </style>
+</head>
+<body>
+  <div id="bloques"></div>
+  <div id="imagenes"></div>
+  <script type="module">
+    import { crearExportador } from '../src/exportar/navegador.js';
+
+    const exportador = await crearExportador(document.getElementById('bloques'), {
+      media: new URL('../public/blocks-media/', location.href).href,
+      letra: { familia: 'Liberation Sans', url: new URL('../public/fuentes/LiberationSans-Regular.ttf', location.href).href },
+    });
+    // Para scripts/comparar-con-rgraficos.mjs.
+    window.exportarUrl = async (url, opciones) => {
+      const datos = await (await fetch(url)).arrayBuffer();
+      return exportador.exportar(datos, decodeURIComponent(url.split('/').pop()), opciones);
+    };
+    window.listo = true;
+    const sb3 = new URLSearchParams(location.search).get('sb3');
+    if (sb3) {
+      for (const { nombre, svg } of await window.exportarUrl(sb3)) {
+        const img = new Image();
+        img.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+        img.title = nombre;
+        document.getElementById('imagenes').append(nombre, img);
+      }
+    }
+  </script>
+</body>
+</html>

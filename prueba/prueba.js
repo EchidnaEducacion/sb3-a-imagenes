@@ -2,8 +2,10 @@ import { crearEditor } from '../src/echidnaml/editor.js';
 
 const estado = document.getElementById('estado');
 const lista = document.getElementById('objetos');
-await document.fonts.load("16px 'Liberation Sans'");
-const editor = crearEditor(document.getElementById('bloques'), { media: '../public/blocks-media/' });
+const editor = await crearEditor(document.getElementById('bloques'), {
+  media: '../public/blocks-media/',
+  letra: { familia: 'Liberation Sans', url: '../public/fuentes/LiberationSans-Regular.ttf' },
+});
 window.editor = editor;
 
 async function cargar(datos, nombre) {
