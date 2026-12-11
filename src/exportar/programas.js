@@ -1,8 +1,7 @@
 /**
  * Exporta los programas de EchidnaML como SVG independientes: una imagen por hilo.
  *
- * Es la parte común con Rgraficos (scripts/exportar-programas.mjs): no depende del navegador
- * ni de Node, salvo instalarMedidas() y copiarProgramas(), que se ejecutan en la página del
+ * No depende del navegador ni de Node, salvo instalarMedidas() y copiarProgramas(), que se ejecutan en la página del
  * editor y no usan nada de fuera (se pueden pasar tal cual a page.evaluate de puppeteer). La
  * fuente es un objeto Font de opentype.js; leer los iconos se deja a quien llama.
  *
@@ -275,7 +274,7 @@ export function componerConjunto(programas, fuente) {
 }
 
 /**
- * Las imágenes de un .sb3, en el orden en que las genera Rgraficos.
+ * Las imágenes de un .sb3, en orden: por objeto, cada hilo y después la imagen conjunta.
  *
  * Una por hilo. Si el bloque de arriba tiene un comentario con el nombre (bloque-led…), se usa
  * ese; si no, el del .sb3 con -<objeto> si hay programas en varios objetos y -1, -2… si un

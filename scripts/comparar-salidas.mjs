@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Compara la exportación en el navegador con la de Rgraficos.
+ * Compara la exportación en el navegador con una salida de referencia.
  *
  * Uso:
- *   node scripts/comparar-con-rgraficos.mjs <carpeta-rgraficos> [--salida carpeta]
+ *   node scripts/comparar-salidas.mjs <carpeta> [--salida carpeta] [--solo texto]
  *
- * <carpeta-rgraficos> tiene la misma estructura que Rgraficos (software/<s>/<t>/fuentes/*.sb3)
- * y, junto a cada fuentes/, solo las imágenes que ha generado
- * `node exportar-programas.mjs --fuente "Liberation Sans"` con esos .sb3 (con --solo, compara
- * solo los .sb3 cuya ruta lo contiene y no busca las que falten).
+ * En <carpeta>, cada .sb3 está en una subcarpeta fuentes/ y las imágenes de referencia que le
+ * corresponden, en la carpeta de encima (…/fuentes/programa.sb3 → …/programa.svg); no hay más
+ * SVG que esos. Con --solo, compara solo los .sb3 cuya ruta contiene el texto y no busca las
+ * imágenes que falten.
  * Exporta cada .sb3 con prueba/exportar.html en Chrome sin pantalla y compara los nombres de
  * archivo y los SVG. Los números que difieren menos de --tolerancia (0.02) cuentan como iguales.
  */
@@ -28,10 +28,10 @@ const { values: opciones, positionals } = parseArgs({
   options: { salida: { type: 'string' }, tolerancia: { type: 'string', default: '0.02' }, solo: { type: 'string' } },
 });
 const [referencia] = positionals;
-if (!referencia) throw new Error('Falta la carpeta con la salida de Rgraficos');
+if (!referencia) throw new Error('Falta la carpeta con la salida de referencia');
 const TOLERANCIA = Number(opciones.tolerancia);
 
-const sb3s = fs.globSync('software/*/*/fuentes/*.sb3', { cwd: referencia }).sort()
+const sb3s = fs.globSync('**/fuentes/*.sb3', { cwd: referencia }).sort()
   .filter((f) => !opciones.solo || f.includes(opciones.solo));
 
 async function rutaDeChrome() {
@@ -102,7 +102,7 @@ try {
       const archivo = path.join(carpeta, `${nombre}.svg`);
       const relativo = path.relative(referencia, archivo);
       if (!fs.existsSync(archivo)) {
-        console.log(`✗ ${relativo}: Rgraficos no lo genera`);
+        console.log(`✗ ${relativo}: no está en la referencia`);
         fallos++;
         continue;
       }
@@ -112,7 +112,7 @@ try {
     }
     for (const { nombre } of imagenes) generadas.add(path.join(carpeta, `${nombre}.svg`));
   }
-  // Las que genera Rgraficos y aquí no (en la carpeta de referencia solo está su salida).
+  // Las que están en la referencia y aquí no.
   for (const carpeta of opciones.solo ? [] : new Set(sb3s.map((f) => path.dirname(path.dirname(path.resolve(referencia, f)))))) {
     for (const f of fs.readdirSync(carpeta).filter((f) => f.endsWith('.svg'))) {
       if (!generadas.has(path.join(carpeta, f))) {
@@ -125,5 +125,5 @@ try {
   await navegador.close();
   await servidor.close();
 }
-console.log(fallos ? `\n${fallos} diferencias` : '\nTodo coincide con Rgraficos');
+console.log(fallos ? `\n${fallos} diferencias` : '\nTodo coincide con la referencia');
 process.exit(fallos ? 1 : 0);

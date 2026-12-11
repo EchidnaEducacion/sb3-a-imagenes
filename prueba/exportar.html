@@ -19,7 +19,7 @@
       media: new URL('../public/blocks-media/', location.href).href,
       letra: { familia: 'Liberation Sans', url: new URL('../public/fuentes/LiberationSans-Regular.ttf', location.href).href },
     });
-    // Para scripts/comparar-con-rgraficos.mjs.
+    // Para scripts/comparar-salidas.mjs.
     window.exportarUrl = async (url, opciones) => {
       const datos = await (await fetch(url)).arrayBuffer();
       return exportador.exportar(datos, decodeURIComponent(url.split('/').pop()), opciones);

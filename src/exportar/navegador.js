@@ -12,7 +12,7 @@ import {
   nombresDeComentarios,
 } from './programas.js';
 
-// Tipo de cada icono según su extensión, como los sirve Rgraficos.
+// Tipo de cada icono según su extensión, sin depender de cómo lo sirva la web.
 const TIPOS = { svg: 'image/svg+xml', png: 'image/png', gif: 'image/gif', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
 
 function enBase64(bytes) {

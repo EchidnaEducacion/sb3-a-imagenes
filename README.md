@@ -28,9 +28,8 @@ La página solo pide a su propia web los iconos de los bloques y la letra.
 - **PNG:** el mismo SVG dibujado en un `<canvas>` a la escala elegida (1x, 2x, 4x), con fondo
   transparente.
 
-Son las mismas reglas que usa
-[Rgraficos](https://github.com/EchidnaEducacion/Rgraficos) (`scripts/exportar-programas.mjs`)
-para las imágenes de la documentación de Echidna.
+Las reglas vienen del script con que se generan las imágenes de la documentación de Echidna,
+en [Rgraficos](https://github.com/EchidnaEducacion/Rgraficos).
 
 ## Cómo funciona
 
@@ -80,8 +79,8 @@ Microsoft acaba siendo Arial.
 
 ## Uso desde el código
 
-`src/exportar/programas.js` es la parte común con Rgraficos. No depende de ninguna biblioteca y
-se puede importar desde Node; las funciones que se ejecutan en la página del editor no usan
+`src/exportar/programas.js` no depende de ninguna biblioteca y se puede importar también desde
+Node, por ejemplo para exportar con puppeteer; las funciones que se ejecutan en la página del editor no usan
 nada de fuera, así que se pueden pasar tal cual a `page.evaluate` de puppeteer.
 
 | Función | Qué hace |
@@ -90,7 +89,7 @@ nada de fuera, así que se pueden pasar tal cual a `page.evaluate` de puppeteer.
 | `instalarMedidas(medidas)` | En la página, antes de que se dibujen los bloques: el ancho de los textos pasa a calcularse con la fuente. |
 | `copiarProgramas(margen, lienzo, medidas)` | En la página: copia cada hilo del área de bloques, con los estilos como atributos y la posición de cada glifo. |
 | `nombresDeComentarios(proyecto)` | Nombres de imagen que dan los comentarios, a partir del `project.json`. |
-| `imagenesDe(nombre, porObjeto, comentarios, fuente, {conjunto})` | Nombres y SVG de las imágenes, en el mismo orden que Rgraficos. |
+| `imagenesDe(nombre, porObjeto, comentarios, fuente, {conjunto})` | Nombres y SVG de las imágenes de un `.sb3`. |
 | `incrustarImagenes(svg, leer)` | Cambia los enlaces a iconos por data URI. |
 
 `src/exportar/navegador.js` lo usa en el navegador: `crearExportador()` prepara el área de
@@ -112,26 +111,15 @@ En desarrollo hay dos páginas de prueba:
 - `prueba/index.html`: el área de bloques visible, para elegir un `.sb3` y un objeto.
 - `prueba/exportar.html?sb3=<ruta>`: exporta un `.sb3` y muestra las imágenes.
 
-### Comparar con Rgraficos
+### Comparar con una salida de referencia
 
-`scripts/comparar-con-rgraficos.mjs` exporta en Chrome sin pantalla todos los `.sb3` de una
-carpeta con la estructura de Rgraficos (`software/<s>/<t>/fuentes/*.sb3`) y compara nombres de
-archivo y SVG con los que ha generado Rgraficos junto a cada `fuentes/`. Acepta diferencias
-numéricas de hasta 0,02.
+`scripts/comparar-salidas.mjs <carpeta>` exporta en Chrome sin pantalla todos los `.sb3` que hay
+en subcarpetas `fuentes/` de `<carpeta>` y compara nombres de archivo y SVG con las imágenes de
+referencia de la carpeta de encima (`…/fuentes/programa.sb3` → `…/programa.svg`). Acepta
+diferencias numéricas de hasta 0,02. Sirve para comprobar que un cambio no altera las imágenes.
 
-Para no tocar Rgraficos, se copian sus `.sb3` a una carpeta temporal y se exportan allí:
-
-```bash
-TMP=$(mktemp -d)
-cd ../Rgraficos
-for f in software/*/*/fuentes/*.sb3; do mkdir -p "$TMP/$(dirname "$f")"; cp "$f" "$TMP/$f"; done
-cd scripts && node exportar-programas.mjs --fuente "Liberation Sans" $(find "$TMP" -name '*.sb3')
-cd ../../sb3-a-imagenes && node scripts/comparar-con-rgraficos.mjs "$TMP"
-```
-
-Necesita `chrome-headless-shell`
-(`npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/puppeteer`) y que
-Rgraficos mida el texto como aquí (con `instalarMedidas`).
+Necesita `chrome-headless-shell`:
+`npx @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/puppeteer`.
 
 ## Licencias
 
